@@ -1,0 +1,16 @@
+system,group,n,correct_2_count,correct_pct,mean_correctness_0_2,mean_faithfulness,mean_citation_ok
+b1,ALL,16,8/16,50.0,1.125,0.75,0.75
+b1,hard,4,0/4,0.0,0.25,0.75,1
+b1,multi_part,4,2/4,50.0,1.25,0.75,0.75
+b1,simple,4,3/4,75.0,1.5,0.75,0.5
+b1,unanswerable,4,3/4,75.0,1.5,0.75,0.75
+b2,ALL,16,10/16,62.5,1.312,0.688,0.5
+b2,hard,4,1/4,25.0,0.5,0.5,0.25
+b2,multi_part,4,3/4,75.0,1.75,0.75,0.5
+b2,simple,4,3/4,75.0,1.5,0.75,0.5
+b2,unanswerable,4,3/4,75.0,1.5,0.75,0.75
+multi_agent,ALL,16,10/16,62.5,1.562,0.812,0.875
+multi_agent,hard,4,0/4,0.0,1,0.5,0.75
+multi_agent,multi_part,4,3/4,75.0,1.75,1,1
+multi_agent,simple,4,3/4,75.0,1.5,0.75,0.75
+multi_agent,unanswerable,4,4/4,100.0,2,1,1

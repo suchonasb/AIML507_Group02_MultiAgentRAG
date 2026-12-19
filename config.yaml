@@ -1,0 +1,52 @@
+# Frozen project configuration (tune only on the 10 'tune' questions, then freeze)
+
+corpus:
+  papers_csv: "data/papers.csv"
+  questions_csv: "data/questions.csv"
+  papers_dir: "data/papers"
+  clean_jsonl: "data/clean/papers_clean.jsonl"
+  chunks_jsonl: "data/chunks.jsonl"
+  index_dir: "data/index"
+
+chunking:
+  chunk_size: 1300      # characters per window (larger context avoids splitting multi-step methods)
+  chunk_overlap: 200    # characters overlap
+  min_chunk_chars: 120
+
+embedding:
+  # Use intfloat/e5-small-v2 if CPU/GPU memory is tight on Kaggle
+  model_name: "intfloat/e5-base-v2"
+  query_prefix: "query: "
+  passage_prefix: "passage: "
+  batch_size: 32
+  normalize: true
+
+retrieval:
+  alpha: 0.65           # dense weight (1 - alpha = BM25 sparse weight)
+  top_k: 6              # chunks retrieved per sub-question (and for B1)
+  candidate_pool: 50    # dense + sparse candidates fused before reranking
+  rerank_top_k: 20      # top RRF candidates passed to cross-encoder reranker
+  rrf_k: 60             # Reciprocal Rank Fusion constant
+  use_reranker: true
+  reranker_model: "BAAI/bge-reranker-base"
+
+llm:
+  # Backend options: "openai" (works with Ollama / vLLM / OpenAI API), "hf" (local HuggingFace), or "mock"
+  backend: "openai"
+  temperature: 0.0
+  max_tokens: 768
+  # Set to "logprobs" for local HF or logprob-capable APIs; "confidence" for Ollama/APIs without top_logprobs
+  judge_scoring_mode: "auto"
+
+agents:
+  max_sub_questions: 3
+  judge_n: 0.5          # adaptive threshold: mean(scores) - n * pstdev(scores)
+  judge_floor: -1.5     # minimum log-odds score to keep a chunk (prevents out-of-corpus leaks)
+  judge_min_keep: 3     # minimum chunks to keep per sub-question if any pass floor
+  max_feedback_retries: 1
+  parallel_subquestions: false
+
+evaluation:
+  results_dir: "results"
+  results_csv: "results/results.csv"
+  split: "test"

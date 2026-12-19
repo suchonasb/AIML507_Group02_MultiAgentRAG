@@ -1,0 +1,19 @@
+# Environment & secrets
+.env
+*.key
+
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Large data & downloaded PDFs / vector indices
+data/papers/
+data/clean/
+data/chunks.jsonl
+data/index/
+
+# Experiment logs (keep summary results/results.csv if desired)
+results/*.jsonl
